@@ -1,0 +1,8 @@
+{
+  "description": "Explore timing, playback speed, loop modes and clip replacement.",
+  "autoRun": true,
+  "viewport": {
+    "preset": "responsive",
+    "height": 800
+  }
+}

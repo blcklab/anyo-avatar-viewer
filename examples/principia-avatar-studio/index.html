@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Anyo Avatar Viewer — Character Studio</title>
+  </head>
+  <body>
+    <main class="studio">
+      <header>
+        <div class="eyebrow">BLCKLAB / AVATAR VIEWER / 0.2.0-ALPHA.13</div>
+        <h1>Character Studio</h1>
+        <p>Real Sekai64 rendering · VRM and GLB · Animation and expression controls.</p>
+      </header>
+      <div class="workspace">
+        <section class="viewport">
+          <canvas id="av-canvas" aria-label="Interactive 3D character"></canvas>
+          <div class="stage-caption">01 / CHARACTER STAGE · DRAG TO ORBIT</div>
+        </section>
+        <section class="panel">
+          <h2>Character</h2>
+          <label>Model (VRM or self-contained GLB)<input id="av-model" type="file" accept=".vrm,.glb"></label>
+          <button id="av-demo" type="button">Load Aion demo</button>
+          <label>Animation (VRMA or same-rig GLB)<input id="av-animation" type="file" accept=".vrma,.glb"></label>
+          <label>Clip <select id="av-clip"></select></label>
+          <div class="actions"><button id="av-play">Play</button><button id="av-pause">Pause</button><button id="av-resume">Resume</button><button id="av-stop">Stop</button></div>
+          <label>Speed <input id="av-speed" type="range" min="0.25" max="2" step="0.25" value="1"></label>
+          <label>Timeline <input id="av-seek" type="range" min="0" max="1" step="0.01" value="0"></label>
+          <h2>Camera &amp; expression</h2>
+          <div class="actions"><button id="av-fit">Fit</button><button id="av-face">Face</button><button id="av-eyes">Eyes</button><button id="av-home">Home</button><button id="av-orbit">Auto orbit</button></div>
+          <label>Expression <select id="av-expression"></select></label>
+          <label>Weight <input id="av-weight" type="range" min="0" max="1" step="0.05" value="0"></label>
+          <label>Exposure <input id="av-exposure" type="range" min="0.5" max="2" step="0.1" value="1"></label>
+          <p id="av-status" class="status" role="status">Initializing GPU…</p>
+        </section>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>Phase</span><strong id="av-phase">—</strong></div>
+        <div class="metric"><span>Playback</span><strong id="av-playback">—</strong></div>
+        <div class="metric"><span>Time</span><strong id="av-time">—</strong></div>
+        <div class="metric"><span>Clips</span><strong id="av-count">—</strong></div>
+      </div>
+      <details><summary>Live viewer snapshot</summary><pre id="av-snapshot"></pre></details>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

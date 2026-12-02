@@ -1,0 +1,43 @@
+<main class="studio">
+  <header>
+    <div class="eyebrow">BLCKLAB / AVATAR VIEWER / 0.2.0-ALPHA.13</div>
+    <h1>Playback Laboratory</h1>
+    <p>Explore timing, playback speed, loop modes and clip replacement.</p>
+  </header>
+  <div class="workspace">
+    <section class="viewport" aria-label="Procedural character preview">
+      <canvas id="av-canvas" width="640" height="520"></canvas>
+      <div class="stage-caption">01 / AION · CUSTOM CANVAS BACKEND</div>
+    </section>
+    <section class="panel">
+      <h2>Playback</h2>
+      <label>Animation <select id="av-clip"><option value="idle">Idle</option><option value="wave">Wave</option><option value="walk">Walk</option></select></label>
+      <div class="actions">
+        <button id="av-play" type="button">Play</button>
+        <button id="av-pause" type="button">Pause</button>
+        <button id="av-resume" type="button">Resume</button>
+        <button id="av-stop" type="button">Stop</button>
+      </div>
+      <label>Loop <select id="av-loop"><option value="repeat">Repeat</option><option value="once">Once</option></select></label>
+      <label>Speed <input id="av-speed" type="range" min="0.25" max="2" step="0.25" value="1"></label>
+      <label>Timeline <input id="av-seek" type="range" min="0" max="4" step="0.01" value="0"></label>
+      <h2>Expression &amp; gaze</h2>
+      <label>Smile <input id="av-smile" type="range" min="0" max="1" step="0.05" value="0.35"></label>
+      <label>Look direction <input id="av-gaze" type="range" min="-1" max="1" step="0.05" value="0"></label>
+      <div class="actions">
+        <button id="av-replace" type="button">Swap finish</button>
+        <button id="av-fail" type="button">Test failed load</button>
+        <button id="av-unload" type="button">Unload</button>
+      </div>
+      <p id="av-status" class="status" role="status">Initializing controller…</p>
+    </section>
+  </div>
+  <div class="metrics">
+    <div class="metric"><span>Phase</span><strong id="av-phase">—</strong></div>
+    <div class="metric"><span>Playback</span><strong id="av-playback">—</strong></div>
+    <div class="metric"><span>Time</span><strong id="av-time">—</strong></div>
+    <div class="metric"><span>Clips</span><strong id="av-count">—</strong></div>
+  </div>
+  <details ><summary>Controller snapshot</summary><pre id="av-snapshot"></pre></details>
+  <p>Real AvatarViewer controller; illustrative procedural Canvas 2D backend, not VRM or GPU rendering. No external model or network fetch is used.</p>
+</main>

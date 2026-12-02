@@ -1,0 +1,37 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, sans-serif;
+  color: #e9e8e2;
+  background: #121517;
+  font-size: 14px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.studio { max-width: 1120px; margin: auto; padding: 22px; }
+header { margin-bottom: 20px; }
+.eyebrow { color: #c6ac85; font: 11px ui-monospace, monospace; letter-spacing: .15em; }
+h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 500; letter-spacing: -.045em; margin: 8px 0; }
+p { color: #a8afb0; margin: 6px 0; line-height: 1.6; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(245px, 1fr); gap: 14px; }
+.viewport { position: relative; background: #1b2225; border: 1px solid #384245; border-radius: 12px; overflow: hidden; min-width: 0; }
+canvas { display: block; width: 100%; height: 455px; touch-action: none; }
+.stage-caption { position: absolute; left: 14px; top: 14px; pointer-events: none; font: 10px ui-monospace, monospace; letter-spacing: .1em; color: #d9c3a1; }
+.panel { border: 1px solid #384245; background: #1a2022; border-radius: 12px; padding: 16px; min-width: 0; }
+h2 { font-size: 12px; color: #c6ac85; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px; }
+label { display: grid; gap: 6px; margin: 10px 0; color: #bdc4c3; font-size: 12px; }
+button, select, input:not([type="range"]) { font: inherit; color: #e9e8e2; border: 1px solid #455052; background: #252d2f; padding: 8px 10px; border-radius: 6px; max-width: 100%; }
+button { cursor: pointer; }
+button:hover { background: #364346; }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #d9bd93; outline-offset: 3px; }
+input[type="range"] { width: 100%; accent-color: #d9bd93; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+.metric { background: #1b2225; border: 1px solid #384245; border-radius: 8px; padding: 10px; min-width: 0; }
+.metric span { display: block; color: #9ba9a9; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.metric strong { display: block; margin-top: 5px; color: #e3caa4; font: 15px ui-monospace, monospace; overflow-wrap: anywhere; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.5 ui-monospace, monospace; color: #c8d3d2; max-height: 230px; overflow: auto; }
+.status { min-height: 25px; color: #d9bd93; font-size: 12px; }
+details { border-top: 1px solid #384245; padding-top: 10px; margin-top: 14px; }
+summary { cursor: pointer; color: #b6c1c1; }
+@media (max-width: 720px) { .workspace { grid-template-columns: 1fr; } canvas { height: 340px; } .metrics { grid-template-columns: repeat(2, 1fr); } }

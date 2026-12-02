@@ -1,0 +1,8 @@
+{
+  "description": "Inspect expression weights, look-at targets and state snapshots.",
+  "autoRun": true,
+  "viewport": {
+    "preset": "responsive",
+    "height": 800
+  }
+}

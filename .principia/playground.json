@@ -1,0 +1,62 @@
+{
+  "title": "Anyo Avatar Viewer",
+  "description": "Headless avatar controller laboratories; full GPU studio is included separately.",
+  "defaultPlugin": "avatar-viewer",
+  "plugins": [
+    {
+      "id": "avatar-viewer",
+      "label": "Avatar Controller",
+      "adapter": "dom",
+      "asset": {
+        "provider": "jsdelivr-npm",
+        "package": "@blcklab/anyo-avatar-viewer",
+        "version": "0.2.0-alpha.13",
+        "path": "dist/index.js"
+      },
+      "examplesRoot": ".principia/playground/avatar-viewer/examples",
+      "defaultExample": "studio",
+      "examples": [
+        {
+          "id": "studio",
+          "label": "Controller Studio",
+          "description": "An animated procedural character driven by the real headless controller.",
+          "order": 10,
+          "viewport": {
+            "preset": "responsive",
+            "height": 800
+          }
+        },
+        {
+          "id": "playback",
+          "label": "Playback Laboratory",
+          "description": "Explore timing, playback speed, loop modes and clip replacement.",
+          "order": 20,
+          "viewport": {
+            "preset": "responsive",
+            "height": 800
+          }
+        },
+        {
+          "id": "expressions",
+          "label": "Expression Laboratory",
+          "description": "Inspect expression weights, look-at targets and state snapshots.",
+          "order": 30,
+          "viewport": {
+            "preset": "responsive",
+            "height": 800
+          }
+        },
+        {
+          "id": "lifecycle",
+          "label": "Lifecycle Observatory",
+          "description": "Test successful model replacement, failed replacement and unload.",
+          "order": 40,
+          "viewport": {
+            "preset": "responsive",
+            "height": 800
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "principia-avatar-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build --base=./",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@blcklab/anyo-avatar-viewer": "0.2.0-alpha.13",
+    "@blcklab/anyo-avatar": "0.2.2",
+    "@blcklab/sekai64": "0.8.0-rc.56"
+  },
+  "devDependencies": {
+    "vite": "6.4.1"
+  }
+}

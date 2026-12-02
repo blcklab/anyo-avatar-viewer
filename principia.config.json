@@ -1,0 +1,12 @@
+{
+  "title": "Anyo Avatar Viewer",
+  "description": "Renderer-independent avatar controller and Sekai64 browser runtime.",
+  "project": {
+    "label": "blcklab/anyo-avatar-viewer",
+    "url": "https://github.com/blcklab/anyo-avatar-viewer"
+  },
+  "ref": "master",
+  "playground": {
+    "manifest": ".principia/playground.json"
+  }
+}

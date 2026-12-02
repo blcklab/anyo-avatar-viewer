@@ -1,0 +1,8 @@
+{
+  "description": "An animated procedural character driven by the real headless controller.",
+  "autoRun": true,
+  "viewport": {
+    "preset": "responsive",
+    "height": 800
+  }
+}

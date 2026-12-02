@@ -1,0 +1,8 @@
+{
+  "description": "Test successful model replacement, failed replacement and unload.",
+  "autoRun": true,
+  "viewport": {
+    "preset": "responsive",
+    "height": 800
+  }
+}
