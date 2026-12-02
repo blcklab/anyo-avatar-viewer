@@ -255,17 +255,34 @@ export async function run({ module }) {
 
   element('clip').value = 'idle';
   await load(finish);
-  let previous = performance.now();
+  // Use one clock source: requestAnimationFrame timestamps. The first frame
+  // establishes the baseline; invalid or backwards timestamps cannot advance it.
+  let previous = null;
   let frame;
+  let disposed = false;
+
   function tick(now) {
-    viewer.update(Math.min((now - previous) / 1000, 0.1));
-    previous = now;
+    if (disposed) return;
+
+    const validTimestamp = Number.isFinite(now) && now >= 0;
+    const elapsed = validTimestamp && previous !== null
+      ? (now - previous) / 1000
+      : 0;
+    const deltaSeconds = Number.isFinite(elapsed)
+      ? Math.min(Math.max(elapsed, 0), 0.1)
+      : 0;
+
+    previous = validTimestamp ? now : null;
+    viewer.update(deltaSeconds);
     paint(element('canvas'), viewer.getSnapshot(), finish);
-    frame = requestAnimationFrame(tick);
+
+    if (!disposed) frame = requestAnimationFrame(tick);
   }
+
   frame = requestAnimationFrame(tick);
 
   return async () => {
+    disposed = true;
     cancelAnimationFrame(frame);
     events.abort();
     unsubscribe();

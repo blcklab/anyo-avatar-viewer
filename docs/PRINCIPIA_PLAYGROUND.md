@@ -33,6 +33,8 @@ npm install --prefix "$CHECK_DIR" --no-save --ignore-scripts @blcklab/anyo-avata
 node scripts/verify-principia-avatar-viewer.mjs "$CHECK_DIR/node_modules/@blcklab/anyo-avatar-viewer"
 ```
 
+The static preflight also exercises each embedded runner’s actual animation-frame loop with first-frame, backwards, invalid, and long-gap timestamps, and verifies disposal cancels further updates. The clock uses animation-frame timestamps only; deltas are bounded to 0–0.1 seconds.
+
 The optional package path enables a real headless controller smoke test. Static checks and GLB structure checks do not establish GPU rendering acceptance. Test both the deployed Principia examples and the standalone viewer on a real browser before taking screenshots.
 
 If an existing Principia configuration is present, exclude `principia.config.json` from the patch and merge its `playground.manifest` field manually. Do not overwrite existing docs navigation.
