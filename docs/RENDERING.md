@@ -1,38 +1,33 @@
-# Sekai64 rendering integration
+# Rendering and backgrounds
 
-## Reference mode: Sekai Viewer 0.1.10
+The browser viewer defaults to `quality: 'sekai-viewer'` with studio lighting and an opaque background. The preset adapts to MToon materials and keeps the model’s original scale and position.
 
-`quality: 'sekai-viewer'` is the default visual path. It mirrors the supplied Sekai Viewer 0.1.10 presentation behavior on Sekai64 0.8.0-rc.33:
+## Choose a look
 
-- preserve the model's authored transform
-- initialize with `PRODUCT_VISUAL_PRESET`
-- detect MToon after model load and switch to `CHARACTER_VISUAL_PRESET`
-- 42° perspective camera with the same initial position and clipping defaults
-- `#0a0c10` clear color
-- the same procedural/prefiltered studio or soft environment
-- the same ambient/key/fill/rim light values and model-bounds adaptation
-- the same color grading, 2048 shadow cap, and minimum anisotropy behavior
+Try `performance`, `balanced`, `character`, or `ultra` to tune rendering quality. Set `environment` to `studio`, `soft`, or `none` to change the environment lighting.
 
-Alpha.7 includes a headless `Sekai64AvatarCameraController` that mirrors Sekai Viewer's useful orbit/zoom/pan and bounds-fit behavior. The host owns only the controls UI; Vanilla/Vue/React/Svelte consumers call the same navigation API.
+```js
+const runtime = await createSekai64AvatarViewer({
+  canvas,
+  quality: 'balanced',
+  environment: 'soft',
+  background: '#161823',
+  shadows: true,
+})
+```
 
-## Explicit normalized-world mode
+Use `runtime.visuals` to change the environment, background, exposure, or shadows while the viewer is running. Set `transparent: true` when you create the viewer to show the page behind the canvas. You can still set the clear color later with `runtime.visuals.setBackground()`.
 
-Some applications need avatars normalized to a common world height. Opt into that behavior explicitly:
+## Set a common avatar height
 
-```ts
-createSekai64AvatarViewer({
+Use `normalization: 'target-height'` with `targetHeight` when avatars need the same height in world units. The viewer adjusts world-space MToon outline widths to match the model’s scale.
+
+```js
+const runtime = await createSekai64AvatarViewer({
+  canvas,
   normalization: 'target-height',
   targetHeight: 1.7,
 })
 ```
 
-This is **not** Sekai Viewer-exact because it changes the model's authored world transform. In this mode only, Avatar Viewer compensates MToon `worldCoordinates` outline widths by the same normalization scale. `screenCoordinates` outline widths are not modified.
-
-## Other quality profiles
-
-`character`, `balanced`, `performance`, and `ultra` remain available as application-specific profiles. They are useful tuning modes, but `sekai-viewer` is the reference when visual parity is the goal.
-
-
-## Transparent/card presentation
-
-The browser factory remains opaque by default for exact Sekai Viewer presentation. For portfolio cards or layered page composition, `transparent: true` enables the renderer alpha channel and defaults the clear color to transparent. An explicit `background` value can still be supplied and changed later through `runtime.visuals.setBackground(...)`.
+For a closer shot without changing world scale, use [camera framing](CORE-CAPABILITIES.md#camera).

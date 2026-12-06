@@ -1,78 +1,43 @@
-# Reusable core capability surface — 0.2.0-alpha.12
+# Viewer controls and lifecycle
 
-This document defines what belongs in `@blcklab/anyo-avatar-viewer` before any Vue, React, Svelte, or other adapter is introduced.
+Use `@blcklab/anyo-avatar-viewer/browser` to create a viewer on a canvas. If you already have a Sekai64 scene, `@blcklab/anyo-avatar-viewer/sekai64` provides the backend and importers. The package root exports `AvatarViewer` and `createAvatarViewer` for use with a custom backend.
 
-## Public layers
+## Models and playback
 
-```text
-@blcklab/anyo-avatar-viewer
-  Renderer/DOM/framework-neutral avatar controller
+`runtime.viewer` loads VRM 0.x, VRM 1.0, GLB, and glTF models. You can play embedded glTF clips or load animations from a separate file. An external GLB or glTF animation needs compatible node names, rest transforms, and hierarchy. Use [VRMA](VRMA.md) to share humanoid motion between different VRM avatars.
 
-@blcklab/anyo-avatar-viewer/browser
-  First-class vanilla-JavaScript Sekai64 runtime
+`loadAnimation()` returns the clips it just loaded. Pass a clip ID to `play()` and choose `loop: 'once'` or `loop: 'repeat'`. The viewer also supports pausing, resuming, stopping, seeking, playback speed, and crossfades.
 
-@blcklab/anyo-avatar-viewer/sekai64
-  Lower-level Sekai64 backend/importer/presentation APIs
+## Camera
+
+Drag to orbit, scroll to zoom, and drag with the middle or right mouse button to pan. Use `runtime.navigation` to wire the same controls to your own UI.
+
+```js
+runtime.navigation.frame('portrait', { coverage: 0.9, responsive: true })
+runtime.navigation.setView('front', { elevation: 0 })
+runtime.navigation.setElevation(-0.035)
 ```
 
-The package creates no buttons, menus, custom elements, framework components, or global CSS.
+`frame()` accepts `body`, `portrait`, `face`, and `eyes`. The portrait includes the avatar’s hair and upper torso. Set `responsive: true` to keep that framing as the canvas changes size. `setView()` accepts `front`, `back`, `left`, and `right` and accounts for the VRM version’s forward axis. Set the orbit directly with `setAzimuth()` and `setElevation()`, or adjust it with `rotateBy()`. Angles are in radians.
 
-## Core avatar controller
+Call `focus('eyes')` to aim at the eyes, or `resetView()` to fit the full avatar again. Navigation also supports programmatic zoom, pan, and auto-rotate.
 
-`AvatarViewer` owns the active avatar session and provides:
+## Expressions and look-at
 
-- transactional VRM/GLB/glTF replacement;
-- embedded and external animation libraries;
-- VRMA humanoid/expression retargeting and compatible GLB/glTF animation;
-- play, pause, resume, stop, seek, speed, once/repeat and crossfade;
-- immutable stable snapshots and subscriptions;
-- cancellation, unload and idempotent disposal;
-- stable model bounds;
-- direct VRM expressions;
-- additive look-at layered over animation.
+Use an expression available on your VRM avatar. Look-at can move the eyes, head, and neck over the current animation.
 
-## Browser/Sekai64 presentation runtime
+```js
+runtime.viewer.setExpression('happy', 1)
+runtime.viewer.setLookAt([0, 1.7, -2], {
+  space: 'world',
+  eyes: true,
+  head: true,
+  neck: true,
+})
+```
 
-`createSekai64AvatarViewer()` additionally owns one Sekai64 engine, scene, camera and frame loop and exposes:
+## Connect it to your app
 
-- Sekai Viewer 0.1.10 exact visual/presentation path by default;
-- quality/environment/background/shadow controls;
-- optional transparent-canvas output;
-- orbit, wheel zoom and middle/right drag pan;
-- bounds-based fit/reset;
-- body, face and eyes point-focus presets;
-- semantic `body`, `portrait`, `face`, and `eyes` framing with viewport-aware responsive recomputation;
-- exact-radian orbit rotation plus programmatic focus, zoom, rotate and pan;
-- optional model auto-rotation;
-- stable camera snapshots/subscriptions;
-- automatic WebGL context/WebGPU device recovery with observable state;
-- manual recovery retry when a host wants explicit control.
+Create one runtime after the canvas mounts and call `await runtime.dispose()` when you remove it. The runtime owns the animation loop, while your app provides the canvas and any controls. Use `getSnapshot()` and `subscribe()` on `viewer`, `navigation`, and `recovery` to keep your UI in sync.
 
-## Framework contract
-
-A framework adapter should only:
-
-1. own the canvas DOM element and framework lifetime;
-2. create one browser runtime after mount;
-3. subscribe to `viewer`, `navigation`, and `recovery` snapshots;
-4. map component props/events to the public methods;
-5. dispose the runtime on unmount.
-
-It must not duplicate loaders, animation clocks, retargeting, camera math, expression state, look-at math, renderer recovery, or visual-quality configuration.
-
-## Host/application concerns
-
-These stay outside the avatar core deliberately:
-
-- HTML/buttons/toolbars and a `More` menu;
-- fullscreen UX and screenshot/download UX;
-- page layout and card styling;
-- scene props such as desks, computers, rooms and chairs;
-- orchestration of multiple independent avatar sessions;
-- application animation state machines/world behavior.
-
-A host may use `runtime.scene` for environment props without making them avatar sessions.
-
-## Current non-goals / future extensions
-
-The current reusable viewer scope does not claim complete avatar/world-engine coverage. Future capabilities may include FBX/BVH importers, VRMA gaze/material animation, VRM spring-bone simulation, procedural idle behavior, root-motion extraction, animation state machines/layers, and higher-level multi-avatar orchestration.
+The browser runtime attempts to recover when it loses its WebGL context or WebGPU device. Your app can show recovery progress through `runtime.recovery` and offer a manual retry if needed.

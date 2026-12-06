@@ -1,125 +1,75 @@
-# @blcklab/anyo-avatar-viewer
+<p align="center">
+  <img
+    src="https://cdn.jsdelivr.net/gh/blcklab/anyo-avatar-viewer@master/docs/logo.png"
+    alt="Anyo Avatar Viewer logo"
+    width="110"
+  />
+</p>
 
-Framework-independent avatar viewer core for VRM/GLB models, VRMA and glTF animation, expressions, look-at, camera navigation, high-quality Sekai64 rendering, and browser recovery.
+# Anyo Avatar Viewer
 
-> `0.2.0-alpha.12` is a candidate prerelease intended for the `next` npm dist-tag.
+<p align="left">
+  <img src="https://img.shields.io/npm/v/@blcklab/anyo-avatar-viewer?style=flat-square" alt="npm version" />
+  <img src="https://img.shields.io/npm/dm/@blcklab/anyo-avatar-viewer?style=flat-square" alt="downloads" />
+  <img src="https://github.com/blcklab/anyo-avatar-viewer/actions/workflows/ci.yml/badge.svg?style=flat-square" alt="tests" />
+  <img src="https://img.shields.io/github/license/blcklab/anyo-avatar-viewer?style=flat-square" alt="license" />
+</p>
 
-## Installation
+Anyo Avatar Viewer lets you load a 3D avatar in a browser, play animations, and control the camera and facial expressions. It works with plain JavaScript or your preferred UI framework.
 
-For the browser/Sekai64 integration:
+## Install
 
-```bash
+This guide uses the prerelease on npm’s `next` tag. The browser viewer uses Anyo Avatar and Sekai64.
+
+```sh
 npm install @blcklab/anyo-avatar-viewer@next @blcklab/anyo-avatar @blcklab/sekai64@next
 ```
 
-The root controller is renderer-neutral. The `/browser` and `/sekai64` entries activate the Sekai64 integration.
+## Show an avatar
 
-## Vanilla JavaScript
+Add a canvas to your page.
+
+```html
+<canvas id="avatar" width="480" height="600"></canvas>
+```
+
+Serve `avatar.vrm` and `idle.vrma` at the URLs below, then run this from your app’s JavaScript entry point. The viewer also supports GLB and glTF models.
 
 ```js
 import { createSekai64AvatarViewer } from '@blcklab/anyo-avatar-viewer/browser'
 
 const runtime = await createSekai64AvatarViewer({
   canvas: document.querySelector('#avatar'),
-  quality: 'sekai-viewer',
-  environment: 'studio',
-  transparent: true,
 })
 
-await runtime.viewer.loadModel({
-  url: '/avatar.vrm',
-  format: 'vrm',
-})
-
-const loaded = await runtime.viewer.loadAnimation({
-  url: '/idle.vrma',
-  format: 'vrma',
-})
-
-const clip = loaded[0]
-if (clip) runtime.viewer.play(clip.id, { loop: 'repeat' })
-
+await runtime.viewer.loadModel({ url: '/avatar.vrm', format: 'vrm' })
 runtime.navigation.frame('portrait', { responsive: true })
+runtime.navigation.setView('front', { elevation: 0 })
+
+const [idle] = await runtime.viewer.loadAnimation({ url: '/idle.vrma', format: 'vrma' })
+if (idle) runtime.viewer.play(idle.id, { loop: 'repeat' })
 ```
 
-## Model and animation support
+The browser viewer runs its own animation loop. Call `await runtime.dispose()` when your page or component removes the viewer.
 
-- VRM 0.x/1.0, GLB, and glTF models
-- Embedded glTF animation clips
-- External same-rig GLB/glTF animation
-- VRMA 1.0 humanoid retargeting, fingers, expressions, blink handling, and secondary-node exact-match pass-through
-- Play, pause, resume, stop, seek, playback speed, repeat/once, and crossfades
+## Try the demo
 
-Separate glTF animation files must use a compatible rig/rest hierarchy. Use VRMA for portable humanoid animation across VRM characters.
+From a local checkout with Node.js 22.12 or newer, run these commands and open the URL printed in your terminal.
 
-## Camera and interaction
-
-The browser runtime exposes headless navigation APIs for orbit, zoom, pan, full-body fit/reset, auto-rotate, point focus, and semantic responsive framing. `frame('portrait')` intentionally frames authored hair plus upper torso/shoulders instead of the avatar's whole body/T-pose width. Frameworks can bind controls to these APIs without duplicating camera logic.
-
-```js
-runtime.navigation.zoomIn()
-runtime.navigation.rotateLeft()
-runtime.navigation.panBy(20, -10)
-runtime.navigation.focus('eyes')
-runtime.navigation.frame('portrait', { coverage: 0.84, responsive: true })
-runtime.navigation.rotateBy(Math.PI) // exact per-model front correction when needed
-runtime.navigation.resetView()
-```
-
-## Expressions and look-at
-
-```js
-runtime.viewer.setExpression('happy', 1)
-runtime.viewer.setLookAt([0, 1.7, -2], {
-  space: 'world',
-  eyes: true,
-  head: true,
-  neck: true,
-})
-```
-
-## Rendering
-
-`quality: 'sekai-viewer'` preserves authored model transforms and follows the Sekai Viewer presentation path. Additional `character`, `ultra`, `balanced`, and `performance` profiles are available. Studio/soft/no-environment modes, shadows, exposure, opaque backgrounds, and transparent canvas output are configurable.
-
-See [Rendering](docs/RENDERING.md).
-
-## State and lifecycle
-
-`viewer`, `navigation`, and `recovery` expose immutable snapshots and subscriptions suitable for Vanilla JS, Vue, React, Svelte, or other host layers. The browser runtime owns one frame loop; do not advance the viewer from a second animation loop.
-
-Dispose resources when the host unmounts:
-
-```js
-await runtime.dispose()
+```sh
+npm ci
+npm run build
+npm run demo
 ```
 
 ## Documentation
 
-- [Core capabilities](docs/CORE-CAPABILITIES.md)
-- [Rendering](docs/RENDERING.md)
-- [VRMA support](docs/VRMA.md)
+- [Viewer controls and lifecycle](docs/CORE-CAPABILITIES.md)
+- [Rendering and backgrounds](docs/RENDERING.md)
+- [VRMA animation and compatibility](docs/VRMA.md)
+- [Character Studio example](docs/README.md#character-studio-example)
+- [Changelog](CHANGELOG.md)
 
 ## License
 
-MIT
-
-
-### Semantic portrait + front view
-
-The camera controller separates composition from orbit direction. Use `frame('portrait')` for responsive upper-body framing and `setView('front')` for a version-aware straight-on camera. VRM 0.x uses Z- forward while VRM 1.0 uses Z+ forward.
-
-```ts
-runtime.navigation.frame('portrait', { coverage: 0.9, responsive: true })
-runtime.navigation.setView('front', { elevation: 0 })
-// Or adjust pitch independently:
-runtime.navigation.setElevation(-0.035)
-```
-
-For VRMA files authored with a sideways initial hips heading, opt into heading normalization when creating the viewer/backend:
-
-```ts
-vrma: { heading: 'normalize' }
-```
-
-This removes only the clip's initial heading offset and applies the same constant correction to hips translation; later turns remain part of the motion.
+[MIT](LICENSE)
